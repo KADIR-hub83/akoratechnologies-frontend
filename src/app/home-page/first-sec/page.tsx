@@ -22,6 +22,7 @@ const manrope = Manrope({
   variable: "--font-body",
 });
 
+
 /* ============================================================
    TOKENS (white / premium palette)
    paper   #FBFAF6  ink #0E0E10  graphite #6B6B74
@@ -497,7 +498,7 @@ function LiveConsole({ visitHref = "/company/leadership" }: { visitHref?: string
           </div>
 
           {/* fixed-height stage */}
-          <div className="relative h-[400px] sm:h-[440px]">
+          <div className="relative h-[400px] sm:h-[420px]">
             {/* ---------------------------- editor layer --------------------------- */}
             <div
               className={`absolute inset-0 flex flex-col bg-white transition-all duration-700 ${
@@ -727,6 +728,21 @@ export default function FirstSection() {
   const showActions = useMounted(580);
   const showStats = useMounted(740);
   const showConsole = useMounted(360);
+  const [hasScrolled, setHasScrolled] = useState(false);
+
+useEffect(() => {
+  const handleScroll = () => {
+    setHasScrolled(window.scrollY > 30);
+  };
+
+  handleScroll();
+
+  window.addEventListener("scroll", handleScroll, { passive: true });
+
+  return () => {
+    window.removeEventListener("scroll", handleScroll);
+  };
+}, []);
 
   return (
     <section
@@ -785,7 +801,11 @@ export default function FirstSection() {
       </nav> */}
 
       {/* hero grid */}
-      <div className="relative z-10 grid grid-cols-1 items-center gap-6 px-[6vw] pb-14 pt-10 md:grid-cols-[1.05fr_0.95fr] md:pt-20">
+<div
+  className={`relative z-10 grid grid-cols-1 items-center gap-6 pb-14 pt-10 transition-all duration-700 ease-in-out md:grid-cols-[1.05fr_0.95fr] md:pt-30 ${
+    hasScrolled ? "px-[8vw]" : "px-[5vw]"
+  }`}
+>
   <div>
   {/* SEO Eyebrow */}
   <div
@@ -803,7 +823,7 @@ export default function FirstSection() {
 
   {/* Main SEO Heading */}
   <h1
-    className={`mt-8 font-[var(--font-display)] text-[clamp(36px,3vw,88px)] font-medium leading-[1.02] tracking-tight transition-all duration-700 ease-out ${
+    className={`mt-8 font-[var(--font-display)] text-[clamp(36px,3vw,88px)] font-bold leading-[1.02] tracking-tight transition-all duration-700 ease-out ${
       showHeadline
         ? "translate-y-0 opacity-100"
         : "translate-y-6 opacity-0"
@@ -861,11 +881,15 @@ export default function FirstSection() {
         />
       </svg>
     </span>{" "}
-    designs and develops premium websites, mobile applications,
-    custom software, and AI-powered digital solutions. We help
-    businesses build stronger brands, streamline operations, and
-    transform ambitious ideas into high-performance digital
-    experiences.
+    is a software development company specializing in premium website development, mobile app development, custom software solutions, and AI-powered digital experiences. 
+  </p>
+  <p
+    className={` max-w-[540px] text-[14px] md:text-[16px] leading-[1.75] text-[#6B6B74] transition-all duration-700 ease-out ${
+      showCopy
+        ? "translate-y-0 opacity-100"
+        : "translate-y-4 opacity-0"
+    }`}
+  > We help businesses strengthen their digital presence, streamline operations, and turn ambitious ideas into scalable, high-performance technology solutions.
   </p>
 
   {/* CTA Buttons */}
