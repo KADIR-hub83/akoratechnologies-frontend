@@ -1639,52 +1639,62 @@ function LeadershipHero() {
           <Eyebrow>Leadership &amp; team</Eyebrow>
         </div>
 
-        <h1 className="mt-7 text-[clamp(2.8rem,8vw,6.4rem)] font-semibold leading-[1.02] tracking-tight">
-          {["The", "people", "behind"].map((w, i) => (
-            <span key={w} className="ld-mask mr-[0.22em]">
-              <span className="ld-rise" style={{ animationDelay: `${200 + i * 110}ms` }}>
-                {w}
-              </span>
-            </span>
-          ))}
-          <br />
-          <span className="relative inline-block">
-            {["every", "build."].map((w, i) => (
-              <span
-                key={w}
-                className="ld-mask mr-[0.22em] font-serif font-normal italic last:mr-0"
-              >
-                <span className="ld-rise" style={{ animationDelay: `${560 + i * 130}ms` }}>
-                  <span className="ld-shine">{w}</span>
-                </span>
-              </span>
-            ))}
-            <svg
-              className="absolute -bottom-1 left-0 w-full"
-              height="10"
-              viewBox="0 0 200 10"
-              preserveAspectRatio="none"
-              aria-hidden
-            >
-              <path
-                className="ld-draw"
-                pathLength={1}
-                d="M2 6 C 50 1, 150 10, 198 4"
-                stroke={GOLD}
-                strokeWidth="3"
-                strokeLinecap="round"
-                fill="none"
-              />
-            </svg>
-          </span>
-        </h1>
+<h1 className="mt-7 text-[clamp(2.8rem,8vw,6.4rem)] font-semibold leading-[1.02] tracking-tight">
+  <span className="ld-mask mr-[0.22em]">
+    <span className="ld-rise" style={{ animationDelay: "200ms" }}>
+      The
+    </span>
+  </span>
+  <span className="ld-mask mr-[0.22em]">
+    <span className="ld-rise" style={{ animationDelay: "310ms" }}>
+      people
+    </span>
+  </span>
+  <span className="ld-mask">
+    <span className="ld-rise" style={{ animationDelay: "420ms" }}>
+      behind
+    </span>
+  </span>
+  <br />
+  <span className="relative inline-block">
+    <span className="ld-mask mr-[0.22em] font-serif font-normal italic">
+      <span className="ld-rise" style={{ animationDelay: "560ms" }}>
+        <span className="ld-shine">every</span>
+      </span>
+    </span>
+    <span className="ld-mask font-serif font-normal italic">
+      <span className="ld-rise" style={{ animationDelay: "690ms" }}>
+        <span className="ld-shine">build.</span>
+      </span>
+    </span>
+    <svg
+      className="absolute -bottom-1 left-0 w-full"
+      height="10"
+      viewBox="0 0 200 10"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <path
+        className="ld-draw"
+        pathLength={1}
+        d="M2 6 C 50 1, 150 10, 198 4"
+        stroke={GOLD}
+        strokeWidth="3"
+        strokeLinecap="round"
+        fill="none"
+      />
+    </svg>
+  </span>
+</h1>
+
 
         <p
           className="ld-fade mx-auto mt-9 max-w-xl text-[16.5px] leading-relaxed text-[#6B6A63]"
           style={{ animationDelay: "1000ms" }}
         >
-          Meet the founder, the leads and the engineers who turn ideas into websites, apps,
-          intelligent software and machines that fly.
+            Meet the team at AKORA Technologies, building custom websites,
+  mobile applications, intelligent software and innovative digital
+  solutions for businesses.
         </p>
 
         {/* avatar stack + count + button */}
@@ -1716,17 +1726,6 @@ function LeadershipHero() {
             <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
         </div>
-      </div>
-
-      {/* ------------------------------- scroll cue ------------------------------- */}
-      <div
-        className="ld-fade pointer-events-none absolute bottom-7 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-[#8A8980]"
-        style={{ animationDelay: "1500ms" }}
-      >
-        Scroll
-        <span className="flex h-9 w-[22px] justify-center rounded-full border border-black/25 pt-2">
-          <span className="ld-wheel h-1.5 w-[3px] rounded-full bg-[#8A6B32]" />
-        </span>
       </div>
     </section>
   );
