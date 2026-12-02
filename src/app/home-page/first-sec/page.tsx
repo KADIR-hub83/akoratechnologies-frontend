@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { Fraunces, Manrope, JetBrains_Mono } from "next/font/google";
+import { Fraunces, Manrope } from "next/font/google";
 import Navbar from "@/app/components/Navbar";
 
 /* ============================================================
@@ -20,11 +20,6 @@ const manrope = Manrope({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-body",
-});
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-mono",
 });
 
 /* ============================================================
@@ -736,7 +731,7 @@ export default function FirstSection() {
   return (
     <section
       ref={spotRef}
-      className={`${fraunces.variable} ${manrope.variable} ${jetbrainsMono.variable} relative overflow-hidden bg-[#FBFAF6] font-[var(--font-body)] text-[#0E0E10]`}
+      className={`${fraunces.variable} ${manrope.variable}  relative overflow-hidden bg-[#FBFAF6] font-[var(--font-body)] text-[#0E0E10]`}
     >
       <Navbar/>
       {/* cursor-reactive spotlight */}
